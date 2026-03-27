@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word & Character Counter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      background-color: #f3f4f6;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 600px;
+      max-width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f2937;
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: #3b82f6;
+      color: white;
+      text-align: center;
+      margin: 0 10px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    
+    .stat-box h2 { margin: 0; font-size: 2rem; }
+    .stat-box p { margin: 5px 0 0; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;}
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 15px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      color: #374151;
+      resize: vertical;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    textarea:focus { border-color: #3b82f6; }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Word & Character Counter</h1>
+    <div class="stats">
+      <div class="stat-box">
+        <h2 id="words">0</h2>
+        <p>Words</p>
+      </div>
+      <div class="stat-box" style="background: #10b981;">
+        <h2 id="chars">0</h2>
+        <p>Characters</p>
+      </div>
+      <div class="stat-box" style="background: #8b5cf6;">
+        <h2 id="chars-no-space">0</h2>
+        <p>Char(No space)</p>
+      </div>
+    </div>
+    <textarea id="text" placeholder="Start typing or copy paste your text here..."></textarea>
+  </div>
+
+  <script>
+    const textArea = document.getElementById('text');
+    const wordCount = document.getElementById('words');
+    const charCount = document.getElementById('chars');
+    const charNoSpaceCount = document.getElementById('chars-no-space');
+
+    textArea.addEventListener('input', () => {
+      const text = textArea.value;
+      const chars = text.length;
+      const charsNoSpace = text.replace(/\s/g, '').length;
+      const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+      charCount.innerText = chars;
+      charNoSpaceCount.innerText = charsNoSpace;
+      wordCount.innerText = words;
+    });
+  </script>
+</body>
+</html>
